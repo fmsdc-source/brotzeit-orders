@@ -50,6 +50,7 @@
   .check input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px}
   .check em{font-style:normal;color:var(--gold);font-size:.8rem;margin-left:6px;letter-spacing:.06em}
   #seedsWrap,#occasionWrap{padding-top:6px}
+  .check.member{border-top:0}
   .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
   .total{display:flex;justify-content:space-between;padding-top:16px;font-size:.9rem;color:var(--muted)}
   .total strong{color:var(--ink);font-weight:500}
@@ -103,12 +104,19 @@
     </fieldset>
 
     <fieldset>
+      <legend>Frieders Brot Klub</legend>
+      <label class="check member"><input type="checkbox" name="brot_klub" id="klub" value="Yes"><span class="box"></span><span class="txt">Join Frieders Brot Klub <em>$60 / month</em></span></label>
+      <p class="hint" style="display:block">Four special-crafted breads each month, one per week. Billed monthly. We'll confirm your start date, pickup or delivery, and payment details by email.</p>
+      <div class="total" id="klubTotal" style="display:none"><span>Monthly membership</span><strong>$60.00 / month</strong></div>
+    </fieldset>
+
+    <fieldset>
       <legend>Pickup or Delivery</legend>
       <div class="choices">
         <label><input type="radio" name="fulfillment" value="Pickup" checked><span>Pickup</span></label>
         <label><input type="radio" name="fulfillment" value="Delivery"><span>Delivery</span></label>
       </div>
-      <label for="date">Preferred date</label>
+      <label for="date">Preferred date (or membership start)</label>
       <input type="date" id="date" name="date" required>
       <div id="addrWrap" style="display:none">
         <label for="address">Delivery address</label>
@@ -162,7 +170,7 @@
     const i=+b.dataset.i; qty[i]=Math.max(0,Math.min(20,qty[i]+(+b.dataset.d)));
     document.getElementById('q'+i).textContent=qty[i]; update();
   });
-  const ORGANIC=2, SEEDS=1, OCCASION=20;
+  const ORGANIC=2, SEEDS=1, OCCASION=20, KLUB=60;
   function loaves(){return MENU.reduce((n,m,i)=>n+qty[i],0)}
   function total(){
     let t=0; MENU.forEach((m,i)=>t+=m.price*qty[i]);
@@ -178,6 +186,7 @@
     if(id==='occasion'){const on=document.getElementById('occasion').checked;document.getElementById('occasionWrap').style.display=on?'block':'none';document.getElementById('occasionHint').style.display=on?'block':'none';}
     update();
   }));
+  document.getElementById('klub').addEventListener('change',e=>{document.getElementById('klubTotal').style.display=e.target.checked?'flex':'none';});
   const dateEl=document.getElementById('date');
   const min=new Date(); min.setDate(min.getDate()+2); dateEl.min=min.toISOString().slice(0,10);
   document.querySelectorAll('[name=fulfillment]').forEach(r=>r.addEventListener('change',()=>{
@@ -187,12 +196,16 @@
     e.preventDefault();
     const err=document.getElementById('error'); err.textContent='';
     const lines=MENU.map((m,i)=>qty[i]?`${qty[i]} x ${m.name} ($${(m.price*qty[i]).toFixed(2)})`:null).filter(Boolean);
-    if(!lines.length){err.textContent='Please add at least one item.';return;}
+    const klub=document.getElementById('klub').checked;
+    if(!lines.length&&!klub){err.textContent='Please add at least one item or join the Brot Klub.';return;}
     const n=loaves(), extra=[];
     if(document.getElementById('organic').checked) extra.push('All organic ingredients (+$'+(ORGANIC*n).toFixed(2)+')');
     if(document.getElementById('seeds').checked) extra.push('Custom seeds: '+(document.getElementById('seedsChoice').value.trim()||'(not specified)')+' (+$'+(SEEDS*n).toFixed(2)+')');
     if(document.getElementById('occasion').checked) extra.push('Special occasion bread, custom starter (+$'+OCCASION.toFixed(2)+')'+(document.getElementById('occasionNote').value.trim()?': '+document.getElementById('occasionNote').value.trim():' (details to be discussed by email)'));
-    document.getElementById('orderSummary').value=lines.join('\n')+(extra.length?'\n'+extra.join('\n'):'')+'\nTotal: $'+total().toFixed(2);
+    const parts=[];
+    if(lines.length){parts.push(lines.join('\n'));if(extra.length)parts.push(extra.join('\n'));parts.push('One-time total: $'+total().toFixed(2));}
+    if(klub)parts.push('Frieders Brot Klub membership: $'+KLUB.toFixed(2)+' / month (4 special-crafted breads, 1 per week)');
+    document.getElementById('orderSummary').value=parts.join('\n');
     const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='Sending…';
     try{
       const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(e.target)});
