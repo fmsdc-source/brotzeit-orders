@@ -89,7 +89,7 @@
         <label class="check"><input type="checkbox" name="organic" id="organic" value="Yes"><span class="box"></span><span class="txt">All organic ingredients <em>+$2 per loaf</em></span></label>
         <label class="check"><input type="checkbox" name="custom_seeds" id="seeds" value="Yes"><span class="box"></span><span class="txt">Add custom seeds <em>+$1 per loaf</em></span></label>
         <div id="seedsWrap" style="display:none"><input type="text" id="seedsChoice" name="custom_seeds_choice" placeholder="Which seeds? e.g. sesame, sunflower, pumpkin"></div>
-        <label class="check"><input type="checkbox" name="special_occasion" id="occasion" value="Yes"><span class="box"></span><span class="txt">Special occasion bread: custom starter <em>+$20</em></span></label>
+        <label class="check"><input type="checkbox" name="special_occasion" id="occasion" value="Yes"><span class="box"></span><span class="txt">Singular Crafted Breads: custom starter for a special occasion <em>+$20</em></span></label>
         <p class="hint" id="occasionHint" style="display:none">A starter adapted for a unique bread, tailored to your occasion. We'll discuss the details by email.</p>
         <div id="occasionWrap" style="display:none"><input type="text" id="occasionNote" name="special_occasion_note" placeholder="What's the occasion? (optional)"></div>
       </div>
@@ -191,7 +191,7 @@
     const n=loaves(), extra=[];
     if(document.getElementById('organic').checked) extra.push('All organic ingredients (+$'+(ORGANIC*n).toFixed(2)+')');
     if(document.getElementById('seeds').checked) extra.push('Custom seeds: '+(document.getElementById('seedsChoice').value.trim()||'(not specified)')+' (+$'+(SEEDS*n).toFixed(2)+')');
-    if(document.getElementById('occasion').checked) extra.push('Special occasion bread, custom starter (+$'+OCCASION.toFixed(2)+')'+(document.getElementById('occasionNote').value.trim()?': '+document.getElementById('occasionNote').value.trim():' (details to be discussed by email)'));
+    if(document.getElementById('occasion').checked) extra.push('Singular Crafted Breads, custom starter (+$'+OCCASION.toFixed(2)+')'+(document.getElementById('occasionNote').value.trim()?': '+document.getElementById('occasionNote').value.trim():' (details to be discussed by email)'));
     document.getElementById('orderSummary').value=lines.join('\n')+(extra.length?'\n'+extra.join('\n'):'')+'\nTotal: $'+total().toFixed(2);
     const btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='Sending…';
     try{
