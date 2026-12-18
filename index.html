@@ -87,8 +87,8 @@
       <div id="items"></div>
       <label>Optional add-ons</label>
       <div class="addons">
-        <label class="check"><input type="checkbox" name="organic" id="organic" value="Yes"><span class="box"></span><span class="txt">All organic ingredients <em>+$2 per loaf</em></span></label>
-        <label class="check"><input type="checkbox" name="custom_seeds" id="seeds" value="Yes"><span class="box"></span><span class="txt">Add custom seeds <em>+$1 per loaf</em></span></label>
+        <label class="check"><input type="checkbox" name="organic" id="organic" value="Yes"><span class="box"></span><span class="txt">All organic ingredients <em>+$4 per loaf</em></span></label>
+        <label class="check"><input type="checkbox" name="custom_seeds" id="seeds" value="Yes"><span class="box"></span><span class="txt">Add custom seeds <em>+$3 per loaf</em></span></label>
         <div id="seedsWrap" style="display:none"><input type="text" id="seedsChoice" name="custom_seeds_choice" placeholder="Which seeds? e.g. sesame, sunflower, pumpkin"></div>
         <label class="check"><input type="checkbox" name="special_occasion" id="occasion" value="Yes"><span class="box"></span><span class="txt">Special occasion bread: custom starter <em>+$20</em></span></label>
         <p class="hint" id="occasionHint" style="display:none">A starter adapted for a unique bread, tailored to your occasion. We'll discuss the details by email.</p>
@@ -152,8 +152,8 @@
   const MENU = [
     {name:"Rheingauer Weißbrot",          en:"White bread",                       desc:"Thin, crackling crust and a soft, almost buttery crumb.", price:17},
     {name:"Allgäuer Erntebrot",           en:"Harvest bread",                     desc:"Whole wheat, wheat germ and bran, with the nutty aroma of a wheat field at harvest.", price:19},
-    {name:"Pfälzer Landbrot",             en:"Country bread with chia, flax &amp; hemp seeds", desc:"Rustic loaf with a golden crumb and chewy crust, studded with seeds.", price:19},
-    {name:"Westfälisches Roggenmischbrot",en:"Rye bread",                         desc:"30% rye and 20% whole wheat, with a deep, hearty flavor.", price:21}
+    {name:"Pfälzer Landbrot",             en:"Country bread with chia, flax &amp; hemp seeds", desc:"Rustic loaf with a golden crumb and chewy crust, studded with seeds.", price:20},
+    {name:"Westfälisches Roggenmischbrot",en:"Rye bread",                         desc:"30% rye and 20% whole wheat, with a deep, hearty flavor.", price:20}
   ];
   // ================================
   const qty = {};
@@ -170,7 +170,7 @@
     const i=+b.dataset.i; qty[i]=Math.max(0,Math.min(20,qty[i]+(+b.dataset.d)));
     document.getElementById('q'+i).textContent=qty[i]; update();
   });
-  const ORGANIC=2, SEEDS=1, OCCASION=20, KLUB=60;
+  const ORGANIC=4, SEEDS=3, OCCASION=20, KLUB=60;
   function loaves(){return MENU.reduce((n,m,i)=>n+qty[i],0)}
   function total(){
     let t=0; MENU.forEach((m,i)=>t+=m.price*qty[i]);
