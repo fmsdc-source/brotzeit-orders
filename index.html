@@ -105,9 +105,9 @@
 
     <fieldset>
       <legend>Frieders Brot Klub</legend>
-      <label class="check member"><input type="checkbox" name="brot_klub" id="klub" value="Yes"><span class="box"></span><span class="txt">Join Frieders Brot Klub <em>$60 / month</em></span></label>
+      <label class="check member"><input type="checkbox" name="brot_klub" id="klub" value="Yes"><span class="box"></span><span class="txt">Join Frieders Brot Klub <em>$65 / month</em></span></label>
       <p class="hint" style="display:block">Four special-crafted breads each month, one per week. Billed monthly. We'll confirm your start date, pickup or delivery, and payment details by email.</p>
-      <div class="total" id="klubTotal" style="display:none"><span>Monthly membership</span><strong>$60.00 / month</strong></div>
+      <div class="total" id="klubTotal" style="display:none"><span>Monthly membership</span><strong>$65.00 / month</strong></div>
     </fieldset>
 
     <fieldset>
@@ -170,7 +170,7 @@
     const i=+b.dataset.i; qty[i]=Math.max(0,Math.min(20,qty[i]+(+b.dataset.d)));
     document.getElementById('q'+i).textContent=qty[i]; update();
   });
-  const ORGANIC=4, SEEDS=3, OCCASION=20, KLUB=60;
+  const ORGANIC=4, SEEDS=3, OCCASION=20, KLUB=65;
   function loaves(){return MENU.reduce((n,m,i)=>n+qty[i],0)}
   function total(){
     let t=0; MENU.forEach((m,i)=>t+=m.price*qty[i]);
